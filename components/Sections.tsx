@@ -5,7 +5,7 @@ import { Counter, Reveal } from "./Motion";
 import SectionHead, { ArrowBtn, Eyebrow, Hl } from "./SectionHead";
 import { counties, programs, services, site, whyChoose, type Service } from "@/lib/site";
 
-/* ---------- About intro: centred headline with inline photo pills + stats ---------- */
+/* ---------- About intro: photo collage + copy, then stats ---------- */
 export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
   const stats = [
     { to: services.length, suffix: "", title: "Home Care Services", text: "Personal care, homemaking, companionship, respite, senior care and vision loss support." },
@@ -16,18 +16,39 @@ export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
   return (
     <section className="about section" id="about">
       <div className="wrap">
-        <Reveal className="about__head">
-          <Eyebrow>About Careland Home Care</Eyebrow>
-          <h2 className="about__title">
-            Every Person Deserves To{" "}
-            <span className="ipill"><Image src={site.img.companion} alt="" width={190} height={76} style={{ objectPosition: "50% 35%" }} /></span>{" "}
-            Age With Dignity, Comfort And{" "}
-            <span className="ipill ipill--round ipill--emblem"><Image src={site.img.emblem} alt="" width={74} height={74} /></span>{" "}
-            Independence — Right In The Place They Call{" "}
-            <span className="ipill"><Image src={site.img.hands} alt="" width={190} height={76} style={{ objectPosition: "50% 55%" }} /></span>{" "}
-            Home
-          </h2>
-        </Reveal>
+        <div className="about2">
+          <Reveal className="about2__media">
+            <div className="about2__main">
+              <Image src={site.img.companion} alt="A Careland caregiver sharing coffee and conversation with a client at home" fill sizes="(max-width: 980px) 90vw, 560px" style={{ objectPosition: "45% 40%" }} />
+            </div>
+            <div className="about2__sub">
+              <Image src={site.img.hands} alt="A caregiver gently holding a client's hands" fill sizes="(max-width: 980px) 45vw, 280px" style={{ objectPosition: "50% 55%" }} />
+            </div>
+            <div className="about2__badge">
+              <span className="about2__badge-logo"><Image src={site.img.emblem} alt="" width={44} height={41} /></span>
+              <span><strong>Rooted In Michigan</strong><small>Serving Southeast Michigan &amp; Metro Detroit</small></span>
+            </div>
+          </Reveal>
+
+          <Reveal className="about2__body" delay={120}>
+            <Eyebrow>About Careland Home Care</Eyebrow>
+            <h2 className="about2__title"><Hl text="Care That Lets Your Loved One *Stay Home*" /></h2>
+            <p className="about2__lead">Every person deserves to age with dignity, comfort and independence — right in the place they call home.</p>
+            <p>Careland provides compassionate, non-medical home care for seniors and individuals across Southeast Michigan. Our caregivers are more than employees — they treat every client like family.</p>
+            <ul className="about2__list">
+              <li><Icon name="check" size={14} />Screened, trained and insured caregivers</li>
+              <li><Icon name="check" size={14} />Medicaid Home Help &amp; MI Choice Waiver accepted</li>
+              <li><Icon name="check" size={14} />Care plans built around your family&apos;s routine</li>
+            </ul>
+            {showButtons && (
+              <div className="about2__btns">
+                <ArrowBtn href="/about" variant="gold">About Careland</ArrowBtn>
+                <ArrowBtn href={site.phoneHref} variant="outline" icon="phone">{site.phone}</ArrowBtn>
+              </div>
+            )}
+          </Reveal>
+        </div>
+
         <div className="stats4">
           {stats.map((s, k) => (
             <Reveal key={s.title} className="stat4" delay={k * 90}>
@@ -38,12 +59,6 @@ export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
             </Reveal>
           ))}
         </div>
-        {showButtons && (
-          <Reveal className="about__btns">
-            <ArrowBtn href="/about" variant="gold">About Careland</ArrowBtn>
-            <ArrowBtn href={site.phoneHref} variant="outline" icon="phone">{site.phone}</ArrowBtn>
-          </Reveal>
-        )}
       </div>
     </section>
   );
