@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Motion";
 import { ArrowBtn, Hl } from "@/components/SectionHead";
 import { CtaBand, PageBanner, PaymentOptions } from "@/components/Sections";
 import FaqTabs from "@/components/Faq";
-import { faqs, site } from "@/lib/site";
+import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How to Pay for Home Care — Medicaid, MI Choice & Private Pay",
@@ -27,7 +27,7 @@ export default function Programs() {
         <div className="wrap">
           <Reveal className="strengthen">
             <div className="strengthen__img">
-              <Image src={site.img.hands} alt="A caregiver holding a client's hand" fill sizes="(max-width: 900px) 100vw, 560px" />
+              <Image src="https://images.pexels.com/photos/8847303/pexels-photo-8847303.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="An elderly couple holding hands at home" fill sizes="(max-width: 900px) 100vw, 560px" />
             </div>
             <div className="strengthen__body">
               <p className="eyebrow eyebrow--light">Michigan Home Help Program</p>

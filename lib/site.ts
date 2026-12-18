@@ -78,7 +78,7 @@ const whyBase = [
 
 export const services: Service[] = [
   {
-    slug: "personal-care", title: "Personal Care", icon: "care", img: "/images/care-personal.jpg",
+    slug: "personal-care", title: "Personal Care", icon: "care", img: "https://images.pexels.com/photos/29372727/pexels-photo-29372727.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "Dignity-first daily assistance",
     short: "Bathing, grooming, dressing, and hygiene assistance delivered with dignity and respect.",
     bullets: ["Bathing & showering", "Dressing & grooming", "Toileting & incontinence", "Mobility & transfers"],
@@ -107,7 +107,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "homemaking", title: "Homemaking", icon: "home", img: "/images/care-homemaking.jpg",
+    slug: "homemaking", title: "Homemaking", icon: "home", img: "https://images.pexels.com/photos/5591852/pexels-photo-5591852.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "A clean, safe, comfortable home",
     short: "Light housekeeping, laundry, meal preparation, and errands to keep your home running smoothly.",
     bullets: ["Light housekeeping", "Laundry & linens", "Meal preparation", "Grocery shopping & errands"],
@@ -135,7 +135,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "companionship", title: "Companionship", icon: "chat", img: "/images/care-companionship.jpg",
+    slug: "companionship", title: "Companionship", icon: "chat", img: "https://images.pexels.com/photos/5257475/pexels-photo-5257475.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "Connection that matters",
     short: "Meaningful social interaction, conversation, and activities to reduce isolation and improve wellbeing.",
     bullets: ["Conversation & activities", "Outings & appointments", "Reading & games", "Emotional support"],
@@ -165,7 +165,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "respite-care", title: "Respite Care", icon: "moon", img: "/images/care-respite.jpg",
+    slug: "respite-care", title: "Respite Care", icon: "moon", img: "https://images.pexels.com/photos/7545207/pexels-photo-7545207.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "Relief for family caregivers",
     short: "Temporary relief for family caregivers so they can rest, recharge, and take care of themselves.",
     bullets: ["Scheduled relief coverage", "Overnight stays", "Weekend care", "Emergency coverage"],
@@ -195,7 +195,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "/images/care-senior.jpg",
+    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "https://images.pexels.com/photos/8088920/pexels-photo-8088920.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "Aging in place, your way",
     short: "Comprehensive in-home support tailored to the unique needs of older adults aging in place.",
     bullets: ["Daily living assistance", "Medication reminders", "Fall prevention", "Chronic condition support"],
@@ -224,7 +224,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "vision-loss", title: "Vision Loss Support", icon: "eye", img: "/images/care-vision.jpg",
+    slug: "vision-loss", title: "Vision Loss Support", icon: "eye", img: "https://images.pexels.com/photos/5231265/pexels-photo-5231265.jpeg?auto=compress&cs=tinysrgb&w=1600",
     tagline: "Care that goes beyond sight",
     short: "In-home care for visually impaired, blind, and low-vision seniors — reading mail, medication management, safe escort, and daily living support across Southeast Michigan.",
     bullets: ["Reading mail & documents", "Medication organization", "Escort to appointments", "Home safety orientation"],
@@ -270,7 +270,7 @@ export type Program = {
 
 export const programs: Program[] = [
   {
-    slug: "medicaid-home-help", title: "Michigan Medicaid Home Help", short: "Medicaid Home Help", icon: "shield", img: "/images/care-medicaid.jpg",
+    slug: "medicaid-home-help", title: "Michigan Medicaid Home Help", short: "Medicaid Home Help", icon: "shield", img: "https://images.pexels.com/photos/29372536/pexels-photo-29372536.jpeg?auto=compress&cs=tinysrgb&w=1600",
     kicker: "State-funded home care for eligible Michigan residents",
     summary: "Careland is an approved Michigan Medicaid Home Help provider. If your loved one receives Medicaid, they may qualify for personal care and homemaking services at little or no cost.",
     intro: "Careland Home Care is an approved Michigan Medicaid Home Help agency provider. If your loved one receives Medicaid, they may qualify for personal care and homemaking services at little or no cost.",
@@ -299,7 +299,7 @@ export const programs: Program[] = [
     closing: { title: "Questions About *Medicaid Home Help?*", text: "Call us — we'll walk you through the process and help you understand your options at no cost." },
   },
   {
-    slug: "mi-choice-waiver", title: "MI Choice Waiver", short: "MI Choice Waiver", icon: "home", img: "/images/care-waiver.jpg",
+    slug: "mi-choice-waiver", title: "MI Choice Waiver", short: "MI Choice Waiver", icon: "home", img: "https://images.pexels.com/photos/8871484/pexels-photo-8871484.jpeg?auto=compress&cs=tinysrgb&w=1600",
     kicker: "Home and community-based care to avoid nursing home placement",
     summary: "The MI Choice Medicaid Waiver funds home care services for eligible seniors and adults with disabilities who want to remain in their homes instead of moving to a nursing facility.",
     intro: "The MI Choice Medicaid Waiver helps eligible seniors and adults with disabilities receive home and community-based care — so they can stay home instead of moving to a nursing facility. Careland accepts MI Choice.",
@@ -328,7 +328,7 @@ export const programs: Program[] = [
     closing: { title: "Questions About *MI Choice?*", text: "Call us — we work with MI Choice clients regularly and can help you understand the process." },
   },
   {
-    slug: "private-pay", title: "Private Pay", short: "Private Pay", icon: "calendar", img: "/images/care-private-pay.jpg",
+    slug: "private-pay", title: "Private Pay", short: "Private Pay", icon: "calendar", img: "https://images.pexels.com/photos/3823488/pexels-photo-3823488.jpeg?auto=compress&cs=tinysrgb&w=1600",
     kicker: "Flexible care on your schedule, your terms",
     summary: "Private pay gives families the most flexibility in scheduling, services, and hours — with no authorization process or waiting period.",
     intro: "Flexible Care, Your Way. Private pay gives families the most flexibility — no authorization process, no waiting period, and no limits on scheduling. Start care on your schedule, on your terms.",
