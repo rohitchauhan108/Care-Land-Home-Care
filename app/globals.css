@@ -30,7 +30,7 @@
   --r-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wrap: 1320px;
-  --section-y: clamp(4.5rem, 8vw, 7rem);
+  --section-y: clamp(3.5rem, 6vw, 5rem);
   --shadow: 0 30px 60px -30px rgba(14, 19, 27, 0.45);
 }
 
@@ -422,6 +422,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .faqcard__icon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: var(--accent); }
 .faqcard h3 { font-size: clamp(1.3rem, 1.8vw, 1.55rem); margin: .3rem 0 .6rem; }
 .faqcard p { font-size: .95rem; }
+.faqcard__link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; color: var(--gold-ink); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Footer ---------- */
 .footer { position: relative; margin-top: 0; }
@@ -490,6 +491,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .prose figure img { border-radius: var(--r-lg); width: 100%; height: auto; }
 .prose figcaption { margin-top: .6rem; font-size: .88rem; color: var(--muted); }
 .prose a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose a.abtn { color: var(--fg); text-decoration: none; }
 .prose .faqgrid { grid-template-columns: 1fr; }
 .meta { font-size: .88rem; color: var(--muted); }
 .prose > .meta:first-child { margin-bottom: 1.5rem; }
@@ -602,15 +604,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pbanner { height: auto; min-height: clamp(460px, 60vh, 600px); }
 .pbanner__inner { padding-top: 190px; }
 
-.paygrid { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 1.4rem; align-items: stretch; }
+.paygrid { display: grid; grid-template-columns: 1.45fr repeat(3, 1fr); gap: 1.2rem; align-items: center; }
 .paygrid__head { align-self: center; padding-right: 1rem; }
-.paygrid__head h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
-.paycard { height: 100%; display: flex; flex-direction: column; gap: .6rem; padding: 2rem 1.7rem; border-radius: var(--r-lg); background: #fff; border: 1px solid transparent; transition: transform .45s var(--ease), border-color .3s, box-shadow .45s; }
+.paygrid__head h2 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.paycard { height: 100%; min-height: 250px; display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1.4rem; border-radius: var(--r-md); background: #fff; border: 1px solid transparent; transition: transform .45s var(--ease), border-color .3s, box-shadow .45s; }
 .paycard:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: var(--shadow); }
-.paycard__icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--navy); color: var(--accent); margin-bottom: .4rem; }
-.paycard h3 { font-size: 1.4rem; }
-.paycard p { font-size: .95rem; flex: 1; }
-.paycard__more { display: inline-flex; align-items: center; gap: .4rem; color: var(--gold-ink); font-weight: 700; }
+.paycard__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--accent); margin-bottom: .3rem; }
+.paycard h3 { font-size: 1.2rem; }
+.paycard p { margin: 0; font-size: .9rem; line-height: 1.5; flex: 1; }
+.paycard__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .4rem; font-size: .92rem; color: var(--gold-ink); font-weight: 700; }
 
 .ctaband { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2rem; padding: clamp(2rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3.4rem); border-radius: var(--r-xl); color: rgba(255,255,255,.8); background: radial-gradient(120% 140% at 0% 0%, #273349 0%, var(--deep) 50%, var(--deeper) 100%); position: relative; overflow: hidden; }
 .ctaband::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 90% 10%, rgba(198,143,42,.06) 0 2px, transparent 2px 46px); pointer-events: none; }
@@ -650,15 +652,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .center-p { max-width: 70ch; margin: 2.4rem auto 0; text-align: center; }
 .center-p h2 { margin-bottom: .6rem; }
 
-.areacards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
-.areacard { display: flex; flex-direction: column; gap: .5rem; padding: 1.8rem 1.5rem; border-radius: var(--r-lg); background: #fff; transition: transform .4s var(--ease); }
+.areacards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.areacard { display: flex; flex-direction: column; gap: .5rem; padding: 1.8rem 1.5rem; border-radius: var(--r-lg); background: #fff; color: inherit; text-decoration: none; transition: transform .4s var(--ease); }
 .areacard:hover { transform: translateY(-6px); }
 .areacard__pin { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: var(--navy); margin-bottom: .4rem; }
-.areacard h3 small { font-size: .9rem; color: var(--muted); }
-.areacard p { font-size: .93rem; flex: 1; }
-.areacard a { display: inline-flex; align-items: center; gap: .4rem; color: var(--gold-ink); font-weight: 700; }
 .counties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
-.county { border-radius: var(--r-md); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
+.county { scroll-margin-top: 110px; border-radius: var(--r-md); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
 .county summary { display: flex; align-items: center; gap: .8rem; padding: 1.1rem 1.3rem; cursor: pointer; list-style: none; color: #fff; }
 .county summary::-webkit-details-marker { display: none; }
 .county summary > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--navy); flex: none; }

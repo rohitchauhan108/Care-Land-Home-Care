@@ -49,7 +49,7 @@ export default function Contact() {
             <QuickMessage />
           </Reveal>
           <Reveal className="cmap__map" delay={100}>
-            <iframe title="Map of the Careland Home Care service area in Southeast Michigan" src={site.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe title="Map of Careland Home Care" src={site.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <div className="cmap__pin"><ArrowBtn href={site.mapsUrl} variant="white" icon="pin">Find Us On Google</ArrowBtn></div>
           </Reveal>
         </div>

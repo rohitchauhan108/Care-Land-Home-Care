@@ -216,7 +216,7 @@ export function PaymentOptions({ title = "Payment *Options*", text = "Careland a
       {programs.map((p, k) => (
         <Reveal key={p.slug} delay={k * 90}>
           <Link href={`/programs/${p.slug}`} className="paycard">
-            <span className="paycard__icon"><Icon name={p.icon} size={28} /></span>
+            <span className="paycard__icon"><Icon name={p.icon} size={22} /></span>
             <h3>{p.title}</h3>
             <p>{p.kicker}</p>
             <span className="paycard__more">Learn more <Icon name="arrow" size={15} /></span>

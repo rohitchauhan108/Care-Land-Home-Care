@@ -73,12 +73,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="dark section">
-        <div className="wrap">
-          <SectionHead light align="left" eyebrow="Verified Google Reviews" title="What Our *Clients Say*" />
-          <GoogleReviews />
-        </div>
-      </section>
+
 
       <CtaBand title="Ready To *Learn More?*" text="Contact our care team today — we're happy to answer your questions and help you find the right care plan for your loved one." />
     </>

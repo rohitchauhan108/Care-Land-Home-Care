@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Icon } from "./Icon";
 import { Reveal } from "./Motion";
 import { Eyebrow, Hl } from "./SectionHead";
@@ -15,6 +16,7 @@ export function FaqCards({ items }: { items: Faq[] }) {
           <div>
             <h3>{f.q}</h3>
             <p>{f.a}</p>
+            {f.href && <Link className="faqcard__link" href={f.href}>Learn more <Icon name="arrow" size={15} /></Link>}
           </div>
         </article>
       ))}

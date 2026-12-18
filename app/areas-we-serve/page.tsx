@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Motion";
 import SectionHead from "@/components/SectionHead";
 import { CtaBand, PageBanner, PaymentOptions } from "@/components/Sections";
-import { counties, featuredAreas, site } from "@/lib/site";
+import { counties, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Areas We Serve — Home Care Across Southeast Michigan",
@@ -19,14 +18,16 @@ export default function Areas() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead eyebrow="Featured Communities" title="Home Care *Close To Home*" />
+          <SectionHead
+            eyebrow="Our Service Areas"
+            title="Home Care Across *Nine Counties*"
+            text="Explore the Southeast Michigan counties we serve and the communities in each area."
+          />
           <div className="areacards">
-            {featuredAreas.map((a, k) => (
-              <Reveal key={a.city} className="areacard" delay={k * 70}>
+            {counties.map((c, k) => (
+              <Reveal key={c.name} as="a" href={`#county-${k}`} className="areacard" delay={(k % 4) * 70}>
                 <span className="areacard__pin"><Icon name="pin" size={22} /></span>
-                <h3>{a.city}<small>, MI</small></h3>
-                <p>{a.note}</p>
-                <Link href="/request-care">Request Care <Icon name="arrow" size={15} /></Link>
+                <h3>{c.name}</h3>
               </Reveal>
             ))}
           </div>
@@ -38,7 +39,7 @@ export default function Areas() {
           <SectionHead light eyebrow="Cities We Serve" title="Nine Counties Across *Southeast Michigan*" text="Choose your county to see the cities we serve. Don't see yours? Call us — we'll help." />
           <div className="counties">
             {counties.map((c, k) => (
-              <Reveal key={c.name} as="details" className="county" delay={(k % 3) * 80} {...(k === 0 ? { open: true } : {})}>
+              <Reveal key={c.name} id={`county-${k}`} as="details" className="county" delay={(k % 3) * 80} open>
                 <summary>
                   <span><Icon name="map" size={20} /></span>
                   <strong>{c.name}</strong>
