@@ -20,8 +20,6 @@ export default function Careers() {
         title="Join *Our Team*"
         text="Make a difference every day. Build a rewarding career bringing compassionate care to families across Southeast Michigan."
         crumbs={[{ label: "Careers" }]}
-        img={site.img.visit}
-        pos="50% 30%"
       />
 
       {/* ——— Intro ——— */}

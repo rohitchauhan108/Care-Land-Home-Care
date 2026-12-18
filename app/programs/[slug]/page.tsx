@@ -28,7 +28,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageBanner title={p.slug === "private-pay" ? "Private Pay *Home Care*" : `${p.title.replace(/ Program$/, "")} *Program*`} text={p.intro} crumbs={[{ label: "Programs", href: "/programs" }, { label: p.short }]} img={p.img} pos="50% 45%" />
+      <PageBanner title={p.slug === "private-pay" ? "Private Pay *Home Care*" : `${p.title.replace(/ Program$/, "")} *Program*`} text={p.intro} crumbs={[{ label: "Programs", href: "/programs" }, { label: p.short }]} />
 
       <section className="section">
         <div className="wrap prose-wrap">

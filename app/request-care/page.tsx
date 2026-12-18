@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RequestCare() {
   return (
     <>
-      <PageBanner title="Request Home Care In *Southeast Michigan*" text="Fill out the form below and a Careland care coordinator will reach out shortly to discuss your needs and build a personalized care plan." crumbs={[{ label: "Request Care" }]} img={site.img.visit} pos="50% 40%" />
+      <PageBanner title="Request Home Care In *Southeast Michigan*" text="Fill out the form below and a Careland care coordinator will reach out shortly to discuss your needs and build a personalized care plan." crumbs={[{ label: "Request Care" }]} />
 
       <section className="section">
         <div className="wrap cmap cmap--req">

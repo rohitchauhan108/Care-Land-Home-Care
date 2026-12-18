@@ -22,7 +22,7 @@ export default function Contact() {
   ];
   return (
     <>
-      <PageBanner title="Get In *Touch*" text="Whether you have questions about our services or are ready to start care, our team is ready to help." crumbs={[{ label: "Contact" }]} img={site.img.reading} />
+      <PageBanner title="Get In *Touch*" text="Whether you have questions about our services or are ready to start care, our team is ready to help." crumbs={[{ label: "Contact" }]} />
 
       <section className="section">
         <div className="wrap">

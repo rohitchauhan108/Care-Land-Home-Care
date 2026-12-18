@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Programs() {
   return (
     <>
-      <PageBanner title="How To Pay For *Home Care*" text="Careland accepts Michigan Medicaid Home Help, MI Choice Waiver, and Private Pay — so more families can access the care they deserve. Not sure which applies to you? We'll help you figure it out." crumbs={[{ label: "Programs" }]} img={site.img.couple} pos="50% 50%" />
+      <PageBanner title="How To Pay For *Home Care*" text="Careland accepts Michigan Medicaid Home Help, MI Choice Waiver, and Private Pay — so more families can access the care they deserve. Not sure which applies to you? We'll help you figure it out." crumbs={[{ label: "Programs" }]} />
 
       <section className="section">
         <div className="wrap">

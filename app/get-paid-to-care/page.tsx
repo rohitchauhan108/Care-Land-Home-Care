@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function GetPaid() {
   return (
     <>
-      <PageBanner title="Get Paid To Care For A *Loved One* In Michigan" text="Already caring for a family member or loved one? Michigan's Home Help Program offers opportunities for eligible individuals to receive payment for caring for a loved one. Careland can help you understand the requirements and guide you through the process." crumbs={[{ label: "Programs", href: "/programs" }, { label: "Get Paid To Care" }]} img={site.img.dinner} pos="50% 40%" />
+      <PageBanner title="Get Paid To Care For A *Loved One* In Michigan" text="Already caring for a family member or loved one? Michigan's Home Help Program offers opportunities for eligible individuals to receive payment for caring for a loved one. Careland can help you understand the requirements and guide you through the process." crumbs={[{ label: "Programs", href: "/programs" }, { label: "Get Paid To Care" }]} />
 
       <section className="section">
         <div className="wrap doc">

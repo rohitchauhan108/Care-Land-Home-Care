@@ -463,10 +463,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
 
 /* ---------- Page banner ---------- */
-.pbanner { position: relative; height: clamp(440px, 56vh, 560px); display: grid; align-items: end; overflow: hidden; background: var(--deeper); }
-.pbanner__img { position: absolute; inset: 0; animation: zoomOut 8s var(--ease) both; }
-.pbanner__img img { object-fit: cover; }
-.pbanner__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,19,27,.75), rgba(14,19,27,.55)); }
+.pbanner {
+  position: relative; height: clamp(440px, 56vh, 560px); display: grid; align-items: end; overflow: hidden;
+  background:
+    radial-gradient(58% 92% at 88% 6%, rgba(198,143,42,.26), transparent 62%),
+    radial-gradient(52% 88% at 6% 98%, rgba(198,143,42,.18), transparent 62%),
+    radial-gradient(130% 150% at 50% 0%, #273349 0%, var(--deep) 48%, var(--deeper) 100%);
+}
+/* Brand pattern: gold dot grid + fine diagonal hairlines, faded toward the edges */
+.pbanner::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(rgba(232,184,74,.2) 1.5px, transparent 1.6px),
+    repeating-linear-gradient(135deg, rgba(232,184,74,.055) 0 1px, transparent 1px 22px);
+  background-size: 36px 36px, auto;
+  -webkit-mask-image: radial-gradient(120% 115% at 50% 0%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(120% 115% at 50% 0%, #000 42%, transparent 100%);
+}
 @keyframes zoomOut { from { transform: scale(1.15); } to { transform: scale(1); } }
 .pbanner__inner { position: relative; z-index: 2; text-align: center; padding-bottom: 5.5rem; }
 .pbanner h1 { color: #fff; font-size: clamp(2.5rem, 5vw, 4.4rem); margin-bottom: 1rem; animation: cardIn 1s var(--ease) .2s both; }

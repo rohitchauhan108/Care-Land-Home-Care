@@ -3,7 +3,7 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Motion";
 import SectionHead from "@/components/SectionHead";
 import { CtaBand, PageBanner, PaymentOptions } from "@/components/Sections";
-import { counties, site } from "@/lib/site";
+import { counties } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Areas We Serve — Home Care Across Southeast Michigan",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Areas() {
   return (
     <>
-      <PageBanner title="Areas We *Serve*" text="Careland Home Care provides non-medical home care throughout the communities we serve in Michigan. Our caregivers assist with personal care, respite care, homemaking, companionship, and senior home care across Metro Detroit, Southeast Michigan, Genesee County, Saginaw County, and surrounding service areas." crumbs={[{ label: "Areas We Serve" }]} img={site.img.couple} pos="50% 50%" />
+      <PageBanner title="Areas We *Serve*" text="Careland Home Care provides non-medical home care throughout the communities we serve in Michigan. Our caregivers assist with personal care, respite care, homemaking, companionship, and senior home care across Metro Detroit, Southeast Michigan, Genesee County, Saginaw County, and surrounding service areas." crumbs={[{ label: "Areas We Serve" }]} />
 
       <section className="section">
         <div className="wrap">

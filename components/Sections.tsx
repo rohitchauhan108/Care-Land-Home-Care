@@ -153,10 +153,9 @@ export function CareMap() {
 }
 
 /* ---------- Inner page banner ---------- */
-export function PageBanner({ title, text, crumbs, img = site.img.window, pos = "50% 35%" }: { title: string; text?: string; crumbs: { label: string; href?: string }[]; img?: string; pos?: string }) {
+export function PageBanner({ title, text, crumbs }: { title: string; text?: string; crumbs: { label: string; href?: string }[] }) {
   return (
     <section className="pbanner">
-      <div className="pbanner__img"><Image src={img} alt="" fill priority sizes="100vw" style={{ objectPosition: pos }} /></div>
       <div className="wrap pbanner__inner">
         <h1><Hl text={title} /></h1>
         {text && <p className="pbanner__text">{text}</p>}

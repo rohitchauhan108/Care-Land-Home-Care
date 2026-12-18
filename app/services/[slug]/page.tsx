@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Motion";
 import { ArrowBtn, Eyebrow, Hl } from "@/components/SectionHead";
 import { AsideCard, CtaBand, PageBanner, PaymentOptions, ServiceCard, SideNav } from "@/components/Sections";
-import { nextSteps, serviceBySlug, services, site } from "@/lib/site";
+import { nextSteps, serviceBySlug, services } from "@/lib/site";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -29,12 +29,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const s = serviceBySlug(slug);
   if (!s) notFound();
   const related = services.filter((r) => r.slug !== s.slug).slice(0, 3);
-  const banners = [site.img.window, site.img.reading, site.img.tea, site.img.couple, site.img.visit, site.img.hands];
-  const banner = banners[services.indexOf(s) % banners.length];
 
   return (
     <>
-      <PageBanner title={`${s.title} *In Southeast Michigan*`} text={s.heroText} crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} img={banner} pos="50% 40%" />
+      <PageBanner title={`${s.title} *In Southeast Michigan*`} text={s.heroText} crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} />
 
       <section className="section">
         <div className="wrap prose-wrap">

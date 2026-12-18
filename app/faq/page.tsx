@@ -66,7 +66,7 @@ const jsonLd = {
 export default function FaqPage() {
   return (
     <>
-      <PageBanner title="Frequently Asked *Questions*" text="Clear answers about non-medical home care, Medicaid coverage, paying for care, and supporting your family in Michigan." crumbs={[{ label: "FAQ" }]} img={site.img.tea} pos="50% 50%" />
+      <PageBanner title="Frequently Asked *Questions*" text="Clear answers about non-medical home care, Medicaid coverage, paying for care, and supporting your family in Michigan." crumbs={[{ label: "FAQ" }]} />
       <section className="section">
         <div className="wrap">
           <FaqTabs groups={faqGroups} title="Home Care In Michigan, *Explained*" />

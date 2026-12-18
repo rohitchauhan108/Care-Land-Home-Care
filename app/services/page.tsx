@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Motion";
 import SectionHead, { ArrowBtn, Eyebrow, Hl } from "@/components/SectionHead";
 import { CtaBand, PageBanner, PaymentOptions, ServiceCard } from "@/components/Sections";
 import WhoWeHelp from "@/components/WhoWeHelp";
-import { faqs, services, site } from "@/lib/site";
+import { faqs, services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home Care Services in Southeast Michigan",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <PageBanner title="Home Care *Services*" text="Compassionate, professional non-medical home care services for seniors and individuals throughout Southeast Michigan." crumbs={[{ label: "Services" }]} img={site.img.window} pos="50% 40%" />
+      <PageBanner title="Home Care *Services*" text="Compassionate, professional non-medical home care services for seniors and individuals throughout Southeast Michigan." crumbs={[{ label: "Services" }]} />
 
       <section className="section">
         <div className="wrap">

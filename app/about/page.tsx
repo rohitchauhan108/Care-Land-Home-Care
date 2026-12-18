@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageBanner title="About *Careland Home Care*" text="Care You Can Trust. People You Can Count On." crumbs={[{ label: "About" }]} img={site.img.hands} />
+      <PageBanner title="About *Careland Home Care*" text="Care You Can Trust. People You Can Count On." crumbs={[{ label: "About" }]} />
 
       <section className="section">
         <div className="wrap doc">
