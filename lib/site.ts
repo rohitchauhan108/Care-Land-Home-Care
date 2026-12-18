@@ -36,6 +36,8 @@ export const site = {
     couple: "/images/care-couple.jpg",
     reading: "/images/care-reading.jpg",
     companion: "/images/care-companionship.jpg",
+    aboutCaregiver: "https://images.pexels.com/photos/3768131/pexels-photo-3768131.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    aboutCare: "https://images.pexels.com/photos/7551667/pexels-photo-7551667.jpeg?auto=compress&cs=tinysrgb&w=1200",
     privatePay: "/images/care-private-pay.jpg",
     video: "/videos/hero-home-care.mp4",
   },
@@ -78,7 +80,7 @@ const whyBase = [
 
 export const services: Service[] = [
   {
-    slug: "personal-care", title: "Personal Care", icon: "care", img: "https://images.pexels.com/photos/29372727/pexels-photo-29372727.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "personal-care", title: "Personal Care", icon: "care", img: "/images/care-personal.jpg",
     tagline: "Dignity-first daily assistance",
     short: "Bathing, grooming, dressing, and hygiene assistance delivered with dignity and respect.",
     bullets: ["Bathing & showering", "Dressing & grooming", "Toileting & incontinence", "Mobility & transfers"],
@@ -107,7 +109,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "homemaking", title: "Homemaking", icon: "home", img: "https://images.pexels.com/photos/5591852/pexels-photo-5591852.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "homemaking", title: "Homemaking", icon: "home", img: "/images/care-homemaking.jpg",
     tagline: "A clean, safe, comfortable home",
     short: "Light housekeeping, laundry, meal preparation, and errands to keep your home running smoothly.",
     bullets: ["Light housekeeping", "Laundry & linens", "Meal preparation", "Grocery shopping & errands"],
@@ -135,7 +137,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "companionship", title: "Companionship", icon: "chat", img: "https://images.pexels.com/photos/5257475/pexels-photo-5257475.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "companionship", title: "Companionship", icon: "chat", img: "/images/care-reading.jpg",
     tagline: "Connection that matters",
     short: "Meaningful social interaction, conversation, and activities to reduce isolation and improve wellbeing.",
     bullets: ["Conversation & activities", "Outings & appointments", "Reading & games", "Emotional support"],
@@ -195,7 +197,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "https://images.pexels.com/photos/8088920/pexels-photo-8088920.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "/images/care-senior.jpg",
     tagline: "Aging in place, your way",
     short: "Comprehensive in-home support tailored to the unique needs of older adults aging in place.",
     bullets: ["Daily living assistance", "Medication reminders", "Fall prevention", "Chronic condition support"],

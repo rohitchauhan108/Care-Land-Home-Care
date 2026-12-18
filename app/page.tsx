@@ -82,13 +82,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ——— FAQ ——— */}
-      <section className="section">
-        <div className="wrap">
-          <FaqTabs groups={{ "Home Care Services": faqs["Home Care Services"], "Paying For Care": faqs["Paying For Care"], "Paid Family Caregivers": faqs["Paid Family Caregivers"] }} limit={4} />
-          <div className="center-btn"><ArrowBtn href="/faq" variant="outline">View All Questions</ArrowBtn></div>
-        </div>
-      </section>
+    
 
       <CtaBand title="Ready To *Get Started?*" text="Contact us today for a free care consultation. We'll help you find the right care plan for your loved one." primary={{ label: "Request Care Today", href: "/request-care" }} />
     </>

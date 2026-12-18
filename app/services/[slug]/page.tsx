@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <article className="prose">
             <div className="svc-hero">
               {s.img ? (
-                <Image src={s.img} alt={`${s.title} with Careland Home Care`} fill sizes="(max-width: 900px) 100vw, 760px" style={{ objectPosition: "50% 35%" }} />
+                <Image src={s.img} alt={`${s.title} with Careland Home Care`} fill sizes="(max-width: 900px) 100vw, 760px" preload fetchPriority="high" style={{ objectPosition: "50% 35%" }} />
               ) : (
                 <span className="svc-hero__art"><Icon name={s.icon} size={140} /><span className="svc-hero__tag">{s.tagline}</span></span>
               )}

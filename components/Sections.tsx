@@ -19,10 +19,10 @@ export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
         <div className="about2">
           <Reveal className="about2__media">
             <div className="about2__main">
-              <Image src={site.img.companion} alt="A Careland caregiver sharing coffee and conversation with a client at home" fill sizes="(max-width: 980px) 90vw, 560px" style={{ objectPosition: "45% 40%" }} />
+              <Image src={site.img.aboutCaregiver} alt="A caregiver talking with an older woman" fill sizes="(max-width: 980px) 90vw, 560px" style={{ objectPosition: "55% 45%" }} />
             </div>
             <div className="about2__sub">
-              <Image src={site.img.hands} alt="A caregiver gently holding a client's hands" fill sizes="(max-width: 980px) 45vw, 280px" style={{ objectPosition: "50% 55%" }} />
+              <Image src={site.img.aboutCare} alt="A caregiver assisting an older man at home" fill sizes="(max-width: 980px) 45vw, 280px" style={{ objectPosition: "50% 45%" }} />
             </div>
             <div className="about2__badge">
               <span className="about2__badge-logo"><Image src={site.img.emblem} alt="" width={44} height={41} /></span>

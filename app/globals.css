@@ -279,6 +279,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .scard { position: relative; display: block; height: 100%; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; background: var(--navy); }
 .scard img { object-fit: cover; transition: transform 1.2s var(--ease); }
 .scard::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14,19,27,0) 35%, rgba(14,19,27,.9) 100%); transition: background .6s; }
+.services .scard img { filter: brightness(1.08) saturate(1.12); }
+.services .scard::after { background: linear-gradient(180deg, rgba(14,19,27,0) 38%, rgba(14,19,27,.76) 100%); }
 .scard:hover img { transform: scale(1.08); }
 .scard__art { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.18); background: radial-gradient(circle at 30% 20%, var(--gold) 0%, var(--navy) 60%, var(--deeper) 100%); transition: transform 1.2s var(--ease); }
 .scard:hover .scard__art { transform: scale(1.06) rotate(-3deg); }
