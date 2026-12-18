@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Motion";
 import SectionHead, { ArrowBtn, Eyebrow, Hl } from "@/components/SectionHead";
 import { AboutIntro, CtaBand, PageBanner } from "@/components/Sections";
-import Testimonials from "@/components/Testimonials";
+import GoogleReviews from "@/components/GoogleReviews";
 import WhatWeDo from "@/components/WhatWeDo";
 import { coreValues, nextSteps, site, whyChoose } from "@/lib/site";
 
@@ -74,9 +74,9 @@ export default function About() {
       </section>
 
       <section className="dark section">
-        <div className="wrap testi testi--narrow">
+        <div className="wrap">
           <SectionHead light align="left" eyebrow="Verified Google Reviews" title="What Our *Clients Say*" />
-          <Testimonials />
+          <GoogleReviews />
         </div>
       </section>
 

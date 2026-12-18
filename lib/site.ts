@@ -538,5 +538,104 @@ export const navLinks: NavItem[] = [
   },
   { label: "Areas We Serve", href: "/areas-we-serve" },
   { label: "FAQ", href: "/faq" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
+];
+
+/* ---------------- Mega menus (desktop header) ---------------- */
+
+export type MegaMenu = {
+  feature: { eyebrow: string; title: string; text: string; img: string; cta: { label: string; href: string } };
+  heading: string;
+  cols: 2 | 3;
+  items: { label: string; href: string; icon: string; text: string; tag?: string }[];
+};
+
+export const megaMenus: Record<string, MegaMenu> = {
+  "/services": {
+    feature: {
+      eyebrow: "Non-Medical Home Care",
+      title: "Care That Fits *Your Life*",
+      text: "Every plan is built around your loved one — and matched to a caregiver who truly fits.",
+      img: "/images/care-visit.jpg",
+      cta: { label: "View All Services", href: "/services" },
+    },
+    heading: "Our Services",
+    cols: 3,
+    items: [
+      { label: "Personal Care", href: "/services/personal-care", icon: "care", text: "Bathing, dressing and grooming — always with dignity." },
+      { label: "Homemaking", href: "/services/homemaking", icon: "home", text: "Housekeeping, laundry, meals and errands, handled." },
+      { label: "Companionship", href: "/services/companionship", icon: "chat", text: "Conversation, outings and real human connection." },
+      { label: "Respite Care", href: "/services/respite-care", icon: "moon", text: "Time to rest and recharge for family caregivers." },
+      { label: "Senior Home Care", href: "/services/senior-home-care", icon: "senior", text: "Everyday support so seniors can age in place." },
+      { label: "Vision Loss Support", href: "/services/vision-loss", icon: "eye", text: "Daily living help for blind and low-vision seniors.", tag: "GDABVI Partner" },
+    ],
+  },
+  "/programs": {
+    feature: {
+      eyebrow: "Paying For Care",
+      title: "Medicaid *Accepted*",
+      text: "Not sure what's covered? We'll walk you through your options — at no cost to ask.",
+      img: "/images/care-medicaid.jpg",
+      cta: { label: "Compare Programs", href: "/programs" },
+    },
+    heading: "Ways To Pay For Care",
+    cols: 2,
+    items: [
+      { label: "Medicaid Home Help", href: "/programs/medicaid-home-help", icon: "shield", text: "Personal care and homemaking for eligible Michigan residents.", tag: "Little or no cost" },
+      { label: "MI Choice Waiver", href: "/programs/mi-choice-waiver", icon: "home", text: "Home-based care that helps avoid nursing home placement.", tag: "Nursing home alternative" },
+      { label: "Private Pay", href: "/programs/private-pay", icon: "calendar", text: "Start right away, on your schedule — no approvals needed.", tag: "Start anytime" },
+      { label: "Get Paid To Care", href: "/get-paid-to-care", icon: "hand", text: "Already caring for family? You may be paid through Home Help.", tag: "For family caregivers" },
+    ],
+  },
+};
+
+/* ---------------- Careers ---------------- */
+
+export const careersApplyUrl = "https://app.fingercheck.com/FingerCheck/Jobs/Careers.aspx?CompanyRef=C16073";
+
+export const careerBenefits = [
+  { title: "Competitive Pay", text: "Above-market wages with regular performance reviews.", icon: "dollar" },
+  { title: "Flexible Scheduling", text: "Full-time, part-time and weekend shifts to fit your life.", icon: "calendar" },
+  { title: "Paid Training", text: "Every new caregiver receives paid training before their first assignment.", icon: "book" },
+  { title: "Supportive Team", text: "Care coordinators are there to support you at every step.", icon: "users" },
+  { title: "Career Growth", text: "We promote from within — grow into senior caregiver and coordinator roles.", icon: "trend" },
+  { title: "Meaningful Work", text: "Build real relationships and make a lasting difference in your clients' lives.", icon: "heart" },
+];
+
+export const openPositions = [
+  {
+    title: "Home Care Aide",
+    type: "Full-time / Part-time",
+    location: "Multiple locations",
+    icon: "care",
+    text: "Provide personal care, companionship and homemaking support to clients in their homes. No prior experience required — full training provided.",
+    href: `${careersApplyUrl}&JobID=14a08f1e-7d57-48b7-9f32-148c1c0729d2`,
+    tag: "No experience needed",
+  },
+  {
+    title: "Certified Nursing Assistant (CNA)",
+    type: "Full-time",
+    location: "Multiple locations",
+    icon: "shield",
+    text: "Deliver personal care, help with daily activities and support clients who have more complex care needs.",
+    href: `${careersApplyUrl}&JobID=64176333-263c-490f-8072-cff7abe266bd`,
+    tag: "Certification required",
+  },
+  {
+    title: "Companion Caregiver",
+    type: "Part-time",
+    location: "Multiple locations",
+    icon: "chat",
+    text: "Offer social engagement, conversation and light assistance to clients who benefit from regular companionship.",
+    href: careersApplyUrl,
+    tag: "Great first role",
+  },
+];
+
+export const hiringSteps = [
+  { title: "Apply", text: "Send your application online or with the form on this page." },
+  { title: "We Reach Out", text: "A team member replies within one business day." },
+  { title: "Meet The Team", text: "We get to know you and find the right role and schedule." },
+  { title: "Paid Training", text: "You're trained and paid before your first assignment." },
 ];

@@ -1,44 +1,61 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { site } from "@/lib/site";
 
+const KEY = "careland-social-dock";
+
+const links = [
+  { label: "Facebook", href: site.social.facebook, icon: "facebook" },
+  { label: "Instagram", href: site.social.instagram, icon: "instagram" },
+  { label: "LinkedIn", href: site.social.linkedin, icon: "linkedin" },
+  { label: `Call ${site.phone}`, href: site.phoneHref, icon: "phone" },
+  { label: `Email ${site.email}`, href: `mailto:${site.email}`, icon: "mail" },
+];
+
+/** Right-edge social dock that collapses into a "Social" pill. */
 export default function FloatingActions() {
-  const [progress, setProgress] = useState(0);
+  const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    if (localStorage.getItem(KEY) === "closed") setOpen(false);
   }, []);
 
-  const C = 2 * Math.PI * 22;
+  const toggle = (next: boolean) => {
+    setOpen(next);
+    localStorage.setItem(KEY, next ? "open" : "closed");
+  };
 
   return (
-    <div className="fab">
-      <Link className="fab__btn fab__btn--care" href="/request-care" aria-label="Request care">
-        <Icon name="heart" size={24} />
-        <span className="fab__tip">Request Care</span>
-      </Link>
-      <a className="fab__btn fab__btn--call" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
-        <Icon name="phone" size={22} />
-        <span className="fab__tip">{site.phone}</span>
-      </a>
-      <button
-        className={`fab__btn fab__btn--top ${progress > 0.08 ? "is-visible" : ""}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Back to top"
-      >
-        <svg className="fab__ring" viewBox="0 0 50 50" aria-hidden="true">
-          <circle cx="25" cy="25" r="22" strokeDasharray={C} strokeDashoffset={C * (1 - progress)} />
+    <div className="sdock">
+      <div className={`sdock__panel ${open ? "is-open" : ""}`} aria-hidden={!open}>
+        <button className="sdock__close" onClick={() => toggle(false)} aria-label="Hide social links" tabIndex={open ? 0 : -1}>
+          <Icon name="x" size={16} strokeWidth={2.2} />
+        </button>
+        <ul className="sdock__list">
+          {links.map((l) => (
+            <li key={l.icon}>
+              <a
+                href={l.href}
+                aria-label={l.label}
+                title={l.label}
+                tabIndex={open ? 0 : -1}
+                {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <Icon name={l.icon} size={22} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <button className={`sdock__toggle ${open ? "" : "is-shown"}`} onClick={() => toggle(true)} aria-label="Show social links" aria-expanded={open} tabIndex={open ? -1 : 0}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
+          <path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4" />
         </svg>
-        <Icon name="arrowUp" size={20} />
+        Social
       </button>
     </div>
   );

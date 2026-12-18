@@ -39,7 +39,6 @@ export default function Contact() {
         </div>
       </section>
 
-      <section id="book" className="appt-wrap appt-wrap--page"><BookingForm /></section>
 
       <section className="section">
         <div className="wrap cmap">

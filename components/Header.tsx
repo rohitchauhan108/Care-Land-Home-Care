@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
-import { navLinks, site } from "@/lib/site";
+import MegaMenu from "./MegaMenu";
+import { megaMenus, navLinks, site } from "@/lib/site";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -40,6 +41,7 @@ export default function Header() {
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
+  const [hidden, setHidden] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 160);
@@ -76,15 +78,30 @@ export default function Header() {
             <nav className="nav" aria-label="Main">
               {navLinks.map((l) =>
                 l.children ? (
-                  <div key={l.href} className="nav__item nav__item--has">
+                  <div
+                    key={l.href}
+                    className={`nav__item nav__item--has ${megaMenus[l.href] ? "nav__item--mega" : ""} ${hidden === l.href ? "is-closed" : ""}`}
+                    onMouseLeave={() => setHidden(null)}
+                  >
                     <Link href={l.href} className={`nav__link ${isActive(l.href) || (l.href === "/programs" && pathname === "/get-paid-to-care") ? "is-active" : ""}`}>
                       {l.label} <Icon name="chevD" size={14} />
                     </Link>
-                    <div className="nav__drop">
-                      {l.children.map((c) => (
-                        <Link key={c.href} href={c.href} className={pathname === c.href ? "is-active" : ""}>{c.label}</Link>
-                      ))}
-                    </div>
+                    {megaMenus[l.href] ? (
+                      <MegaMenu
+                        menu={megaMenus[l.href]}
+                        pathname={pathname}
+                        onNavigate={() => {
+                          setHidden(l.href);
+                          (document.activeElement as HTMLElement | null)?.blur();
+                        }}
+                      />
+                    ) : (
+                      <div className="nav__drop">
+                        {l.children.map((c) => (
+                          <Link key={c.href} href={c.href} className={pathname === c.href ? "is-active" : ""}>{c.label}</Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <Link key={l.href} href={l.href} className={`nav__link ${isActive(l.href) ? "is-active" : ""}`}>{l.label}</Link>

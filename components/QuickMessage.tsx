@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Icon } from "./Icon";
-import { mailLink, programs, services, site } from "@/lib/site";
+import { mailLink, openPositions, programs, services, site } from "@/lib/site";
 
 const send = (subject: string, body: string) => { window.location.href = mailLink(subject, body); };
 
@@ -104,6 +104,51 @@ export function RequestCareForm() {
         {sent
           ? "Your email app opened with your request — press send and a care coordinator will be in touch."
           : `By submitting this form, your request opens in your email app addressed to ${site.email}.`}
+      </p>
+    </form>
+  );
+}
+
+const availability = ["Full-time", "Part-time", "Weekends", "Flexible / Open"];
+const experience = ["No experience yet", "Less than 1 year", "1–3 years", "3–5 years", "5+ years"];
+
+/** Job application form (the /careers page). */
+export function CareerForm() {
+  const [sent, setSent] = useState(false);
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    send(`Job application — ${d.get("position")} — ${d.get("name")}`, [
+      `Name: ${d.get("name")}`, `Email: ${d.get("email")}`, `Phone: ${d.get("phone")}`,
+      `Position: ${d.get("position")}`, `Availability: ${d.get("availability")}`, `Caregiving experience: ${d.get("experience") || "—"}`,
+      "", `About me: ${d.get("about") || "—"}`,
+    ].join("\n"));
+    setSent(true);
+  }
+  return (
+    <form className="mform" onSubmit={onSubmit}>
+      <label><span>Full name *</span><input name="name" required autoComplete="name" /></label>
+      <div className="mform__row">
+        <label><span>Email address *</span><input name="email" type="email" required autoComplete="email" /></label>
+        <label><span>Phone number *</span><input name="phone" type="tel" required autoComplete="tel" /></label>
+      </div>
+      <div className="mform__row">
+        <label><span>Position applying for *</span>
+          <select name="position" required defaultValue=""><option value="" disabled>Select a role</option>{openPositions.map((p) => <option key={p.title}>{p.title}</option>)}<option>Not sure yet</option></select>
+        </label>
+        <label><span>Availability *</span>
+          <select name="availability" required defaultValue=""><option value="" disabled>Select availability</option>{availability.map((a) => <option key={a}>{a}</option>)}</select>
+        </label>
+      </div>
+      <label><span>Years of caregiving experience</span>
+        <select name="experience" defaultValue=""><option value="">Select experience</option>{experience.map((x) => <option key={x}>{x}</option>)}</select>
+      </label>
+      <label><span>Tell us about yourself</span><textarea name="about" rows={4} /></label>
+      <button type="submit" className="appt__submit"><span>Submit Application</span><span className="abtn__knob"><Icon name="arrow" size={18} /></span></button>
+      <p className="mform__note" role="status">
+        {sent
+          ? "Your email app opened with your application — press send and our team will reach out shortly."
+          : "We review every application and reach out shortly."}
       </p>
     </form>
   );

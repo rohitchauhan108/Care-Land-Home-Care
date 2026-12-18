@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import Preloader from "@/components/Preloader";
 import { site } from "@/lib/site";
 
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-US" className={`${marcellus.variable} ${lato.variable}`}>
       <body>
+        <Preloader />
+        <noscript><style>{".loader{display:none!important}"}</style></noscript>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Hero from "@/components/Hero";
 import BookingForm from "@/components/BookingForm";
 import WhoWeHelp from "@/components/WhoWeHelp";
 import WhatWeDo from "@/components/WhatWeDo";
-import Testimonials from "@/components/Testimonials";
+import GoogleReviews from "@/components/GoogleReviews";
+import Marquee from "@/components/Marquee";
 import FaqTabs from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Motion";
@@ -19,6 +19,7 @@ export default function Home() {
 
       <AboutIntro />
       <ServicesShowcase />
+      <Marquee />
       <CareMap />
 
       {/* ——— Who we help (dark carousel) ——— */}
@@ -60,20 +61,24 @@ export default function Home() {
       {/* ——— Testimonials ——— */}
       <section className="dark section" id="reviews">
         <div className="wrap">
-          <SectionHead light align="left" eyebrow="Verified Google Reviews" title="What Our *Clients* Are Saying On *Google*" />
-          <div className="testi">
-            <Reveal className="testi__media">
-              <div className="testi__img"><Image src={site.img.hands} alt="A Careland caregiver holding a client's hands" fill sizes="(max-width: 900px) 100vw, 520px" /></div>
-              <a className="spinbadge" href={site.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Read our reviews on Google">
+          <Reveal className="greviews-head">
+            <div className="greviews-head__text">
+              <Eyebrow light>Verified Google Reviews</Eyebrow>
+              <h2 className="on-dark"><Hl text="What Our *Clients* Are Saying On *Google*" /></h2>
+              <p>Real, unedited reviews from the families we care for — pulled live from our Google Business Profile.</p>
+            </div>
+            <div className="greviews-head__aside">
+              <a className="spinbadge spinbadge--static" href={site.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Read our reviews on Google">
                 <svg viewBox="0 0 120 120" aria-hidden="true">
                   <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
                   <text><textPath href="#circ">• Verified Google Reviews • 5 Star Care </textPath></text>
                 </svg>
                 <span><Icon name="star" size={18} /></span>
               </a>
-            </Reveal>
-            <Reveal delay={120}><Testimonials /></Reveal>
-          </div>
+              <ArrowBtn href={site.mapsUrl} variant="gold">Read All On Google</ArrowBtn>
+            </div>
+          </Reveal>
+          <Reveal delay={120}><GoogleReviews /></Reveal>
         </div>
       </section>
 
