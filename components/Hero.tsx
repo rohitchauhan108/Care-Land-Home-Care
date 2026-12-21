@@ -75,7 +75,6 @@ export default function Hero() {
       <div className="hero__accept wrap">
         <span>We accept:</span>
         <span><Icon name="check" size={15} />Medicaid Home Help</span>
-        <span><Icon name="check" size={15} />MI Choice Waiver</span>
         <span><Icon name="check" size={15} />Private Pay</span>
       </div>
 

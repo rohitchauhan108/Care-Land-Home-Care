@@ -7,15 +7,15 @@ import FaqTabs from "@/components/Faq";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "How to Pay for Home Care — Medicaid, MI Choice & Private Pay",
-  description: "Careland accepts Michigan Medicaid Home Help, MI Choice Waiver, and Private Pay — so more families can access the care they deserve.",
+  title: "How to Pay for Home Care — Medicaid Home Help & Private Pay",
+  description: "Careland accepts Michigan Medicaid Home Help and Private Pay — so more families can access the care they deserve.",
   alternates: { canonical: "/programs" },
 };
 
 export default function Programs() {
   return (
     <>
-      <PageBanner title="How To Pay For *Home Care*" text="Careland accepts Michigan Medicaid Home Help, MI Choice Waiver, and Private Pay — so more families can access the care they deserve. Not sure which applies to you? We'll help you figure it out." crumbs={[{ label: "Programs" }]} />
+      <PageBanner title="How To Pay For *Home Care*" text="Careland accepts Michigan Medicaid Home Help and Private Pay — so more families can access the care they deserve. Not sure which applies to you? We'll help you figure it out." crumbs={[{ label: "Programs" }]} />
 
       <section className="section">
         <div className="wrap">

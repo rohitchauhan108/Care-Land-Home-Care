@@ -75,7 +75,6 @@ export type Service = {
 
 const whyBase = [
   "Approved Michigan Medicaid Home Help provider",
-  "MI Choice Waiver accepted",
 ];
 
 export const services: Service[] = [
@@ -188,7 +187,6 @@ export const services: Service[] = [
     ],
     why: [
       "Approved Michigan Medicaid Home Help provider",
-      "MI Choice Waiver accepted — respite care may be covered",
       "Flexible scheduling — a few hours or several days",
       "Consistent caregivers who follow your established routines",
       "Background-checked and trained caregivers",
@@ -203,7 +201,7 @@ export const services: Service[] = [
     bullets: ["Daily living assistance", "Medication reminders", "Fall prevention", "Chronic condition support"],
     heroText: "Most older adults want to stay in the home they love. Careland's senior home care services make that possible — providing the daily support needed to live safely, comfortably, and independently in Southeast Michigan.",
     whatIsTitle: "What Is *Senior Home Care?*",
-    whatIs: "Senior home care is comprehensive, non-medical in-home support designed for older adults who want to remain in their own homes as they age. It combines personal care, homemaking, companionship, and other supportive services into a coordinated care plan tailored to each individual. Unlike skilled nursing or home health care (which require a physician's order and are medically focused), senior home care focuses on daily living support — the kind of help that makes it possible to stay home safely and comfortably. Careland is an approved Michigan Medicaid Home Help provider and accepts MI Choice Waiver.",
+    whatIs: "Senior home care is comprehensive, non-medical in-home support designed for older adults who want to remain in their own homes as they age. It combines personal care, homemaking, companionship, and other supportive services into a coordinated care plan tailored to each individual. Unlike skilled nursing or home health care (which require a physician's order and are medically focused), senior home care focuses on daily living support — the kind of help that makes it possible to stay home safely and comfortably. Careland is an approved Michigan Medicaid Home Help provider.",
     whoBenefits: [
       "Older adults who want to remain at home rather than move to a facility",
       "Seniors with multiple care needs that span personal care, homemaking, and companionship",
@@ -301,35 +299,6 @@ export const programs: Program[] = [
     closing: { title: "Questions About *Medicaid Home Help?*", text: "Call us — we'll walk you through the process and help you understand your options at no cost." },
   },
   {
-    slug: "mi-choice-waiver", title: "MI Choice Waiver", short: "MI Choice Waiver", icon: "home", img: "https://images.pexels.com/photos/8871484/pexels-photo-8871484.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    kicker: "Home and community-based care to avoid nursing home placement",
-    summary: "The MI Choice Medicaid Waiver funds home care services for eligible seniors and adults with disabilities who want to remain in their homes instead of moving to a nursing facility.",
-    intro: "The MI Choice Medicaid Waiver helps eligible seniors and adults with disabilities receive home and community-based care — so they can stay home instead of moving to a nursing facility. Careland accepts MI Choice.",
-    whatIsTitle: "What Is The *MI Choice Waiver?*",
-    whatIs: [
-      "The MI Choice Medicaid Waiver (also called the Home and Community Based Services Waiver) is a Michigan program designed to help seniors and adults with disabilities avoid nursing home placement by funding home and community-based services — including personal care, homemaking, respite care, and more.",
-      "MI Choice is administered through local Waiver Agents, often Area Agencies on Aging. Careland Home Care works with MI Choice clients across Southeast Michigan. The program is specifically designed to support family caregivers and keep people in their homes and communities.",
-    ],
-    listA: { title: "Who May Qualify?", items: [
-      "Michigan residents enrolled in Medicaid",
-      "Seniors (age 65+) or adults with disabilities (age 18+)",
-      "Individuals who need nursing-facility level of care",
-      "People who want to remain at home or in the community",
-      "Eligibility determined by a Waiver Agent assessment",
-    ] },
-    listB: { title: "What Can It Cover?", items: [
-      "Personal care assistance", "Homemaking services", "Respite care for family caregivers", "Adult day health services",
-      "Home modifications for safety", "Assistive devices and supplies", "Care coordination",
-    ] },
-    steps: [
-      { title: "Contact your local Waiver Agent", text: "In Southeast Michigan, contact your local Area Agency on Aging or MDHHS to begin the MI Choice enrollment process and request an assessment." },
-      { title: "Complete a needs assessment", text: "A Waiver Agent will assess your loved one's functional needs and determine eligibility for the MI Choice program." },
-      { title: "Choose Careland as your provider", text: "Once enrolled, you can select Careland Home Care as your MI Choice home care provider. We'll coordinate with your Waiver Agent." },
-      { title: "Care begins", text: "We build a personalized care plan and match your loved one with a trained caregiver. Services start on your timeline." },
-    ],
-    closing: { title: "Questions About *MI Choice?*", text: "Call us — we work with MI Choice clients regularly and can help you understand the process." },
-  },
-  {
     slug: "private-pay", title: "Private Pay", short: "Private Pay", icon: "calendar", img: "https://images.pexels.com/photos/3823488/pexels-photo-3823488.jpeg?auto=compress&cs=tinysrgb&w=1600",
     kicker: "Flexible care on your schedule, your terms",
     summary: "Private pay gives families the most flexibility in scheduling, services, and hours — with no authorization process or waiting period.",
@@ -372,7 +341,6 @@ export const programBySlug = (slug: string) => programs.find((p) => p.slug === s
 
 export const whyChoose: { title: string; text: string; icon: IconName; href: string }[] = [
   { title: "Approved Michigan Medicaid Home Help provider", text: "Eligible families may receive personal care and homemaking at little or no cost.", icon: "shield", href: "/programs/medicaid-home-help" },
-  { title: "MI Choice Waiver accepted", text: "Home and community-based care to avoid nursing home placement.", icon: "home", href: "/programs/mi-choice-waiver" },
   { title: "Thoroughly screened and trained caregivers", text: "Carefully selected and matched to each client based on personality and care needs.", icon: "user", href: "/about" },
   { title: "Personalized care plans for every client", text: "We match the right caregiver to your needs, schedule, and personality.", icon: "doc", href: "/services" },
   { title: "Flexible scheduling — days, evenings, weekends", text: "From a few hours a week to daily care — whatever your family needs.", icon: "calendar", href: "/request-care" },
@@ -392,7 +360,7 @@ export const paths = {
     label: "My Loved One Needs Care",
     center: "Need Care",
     title: "My Loved One Needs Home Care",
-    text: "Careland provides dependable in-home support including personal care, homemaking, companionship, and respite care throughout Southeast Michigan. Medicaid Home Help and MI Choice Waiver accepted.",
+    text: "Careland provides dependable in-home support including personal care, homemaking, companionship, and respite care throughout Southeast Michigan. Medicaid Home Help and Private Pay accepted.",
     cta: { label: "Request Care", href: "/request-care" },
     items: [
       { title: "We Review Your Request", text: "A care coordinator reviews your submission and prepares to reach out.", icon: "doc" as IconName },
@@ -451,7 +419,7 @@ export const paidSteps = [
 
 export const featuredAreas = [
   { city: "Detroit", note: "Personal care, homemaking, companionship & respite care." },
-  { city: "Livonia", note: "Medicaid Home Help & MI Choice Waiver accepted." },
+  { city: "Livonia", note: "Medicaid Home Help & Private Pay accepted." },
   { city: "Dearborn", note: "Arabic-speaking caregivers available." },
   { city: "Westland", note: "Flexible, personalized home care." },
   { city: "Farmington Hills", note: "Senior home care & personal care assistance." },
@@ -585,7 +553,6 @@ export const megaMenus: Record<string, MegaMenu> = {
     cols: 2,
     items: [
       { label: "Medicaid Home Help", href: "/programs/medicaid-home-help", icon: "shield", text: "Personal care and homemaking for eligible Michigan residents.", tag: "Little or no cost" },
-      { label: "MI Choice Waiver", href: "/programs/mi-choice-waiver", icon: "home", text: "Home-based care that helps avoid nursing home placement.", tag: "Nursing home alternative" },
       { label: "Private Pay", href: "/programs/private-pay", icon: "calendar", text: "Start right away, on your schedule — no approvals needed.", tag: "Start anytime" },
       { label: "Get Paid To Care", href: "/get-paid-to-care", icon: "hand", text: "Already caring for family? You may be paid through Home Help.", tag: "For family caregivers" },
     ],

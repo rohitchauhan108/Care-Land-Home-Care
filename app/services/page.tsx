@@ -8,7 +8,7 @@ import { faqs, services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home Care Services in Southeast Michigan",
-  description: "Personal care, homemaking, companionship, respite care, senior home care and vision loss support across Southeast Michigan. Medicaid Home Help, MI Choice Waiver and Private Pay accepted.",
+  description: "Personal care, homemaking, companionship, respite care, senior home care and vision loss support across Southeast Michigan. Medicaid Home Help and Private Pay accepted.",
   alternates: { canonical: "/services" },
 };
 

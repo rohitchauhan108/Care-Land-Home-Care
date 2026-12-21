@@ -4,7 +4,6 @@ import { services } from "@/lib/site";
 
 const trust: { label: string; icon: string }[] = [
   { label: "Approved Medicaid Home Help Provider", icon: "shield" },
-  { label: "MI Choice Waiver Accepted", icon: "check" },
   { label: "Licensed, Bonded & Insured", icon: "shield" },
   { label: "Screened & Trained Caregivers", icon: "user" },
   { label: "Days, Evenings & Weekends", icon: "calendar" },

@@ -9,7 +9,7 @@ import { counties, programs, services, site, whyChoose, type Service } from "@/l
 export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
   const stats = [
     { to: services.length, suffix: "", title: "Home Care Services", text: "Personal care, homemaking, companionship, respite, senior care and vision loss support." },
-    { to: programs.length, suffix: "", title: "Ways To Pay", text: "Michigan Medicaid Home Help, MI Choice Waiver and Private Pay." },
+    { to: programs.length, suffix: "", title: "Ways To Pay", text: "Michigan Medicaid Home Help and Private Pay." },
     { to: counties.length, suffix: "", title: "Counties Served", text: "Metro Detroit, Southeast Michigan, Genesee and Saginaw County." },
     { to: 1, suffix: "", title: "Business Day Callback", text: "Expect a call within one business day to discuss your needs." },
   ];
@@ -37,7 +37,7 @@ export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
             <p>Careland provides compassionate, non-medical home care for seniors and individuals across Southeast Michigan. Our caregivers are more than employees — they treat every client like family.</p>
             <ul className="about2__list">
               <li><Icon name="check" size={14} />Screened, trained and insured caregivers</li>
-              <li><Icon name="check" size={14} />Medicaid Home Help &amp; MI Choice Waiver accepted</li>
+              <li><Icon name="check" size={14} />Medicaid Home Help &amp; Private Pay accepted</li>
               <li><Icon name="check" size={14} />Care plans built around your family&apos;s routine</li>
             </ul>
             {showButtons && (
@@ -204,7 +204,7 @@ export function SideNav({ title, items, current }: { title: string; items: { lab
 }
 
 /* ---------- Payment options strip ---------- */
-export function PaymentOptions({ title = "Payment *Options*", text = "Careland accepts Michigan Medicaid Home Help, MI Choice Waiver, and Private Pay — so more families can access the care they need." }: { title?: string; text?: string }) {
+export function PaymentOptions({ title = "Payment *Options*", text = "Careland accepts Michigan Medicaid Home Help and Private Pay — so more families can access the care they need." }: { title?: string; text?: string }) {
   return (
     <div className="paygrid">
       <Reveal className="paygrid__head">

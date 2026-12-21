@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     template: "%s | Careland Home Care",
   },
   description:
-    "Careland Home Care provides trusted non-medical in-home care throughout Southeast Michigan. Personal care, companionship, homemaking, respite care. Medicaid Home Help & MI Choice Waiver accepted. Call 734-325-9023.",
-  keywords: ["home care Michigan", "non-medical home care", "Medicaid Home Help", "MI Choice Waiver", "senior home care Detroit", "respite care", "Careland Home Care"],
+    "Careland Home Care provides trusted non-medical in-home care throughout Southeast Michigan. Personal care, companionship, homemaking, respite care. Medicaid Home Help & Private Pay accepted. Call 734-325-9023.",
+  keywords: ["home care Michigan", "non-medical home care", "Medicaid Home Help", "senior home care Detroit", "respite care", "Careland Home Care"],
   openGraph: {
     type: "website",
     locale: "en_US",
