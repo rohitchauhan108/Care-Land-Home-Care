@@ -21,7 +21,7 @@ export default function GetPaid() {
       <section className="section">
         <div className="wrap doc">
           <Reveal className="doc__media">
-            <div className="doc__img"><Image src={site.img.privatePay} alt="A daughter caring for her mother at home" fill sizes="(max-width: 900px) 100vw, 520px" style={{ objectPosition: "45% 40%" }} /></div>
+            <div className="doc__img"><Image src="/images/get-paid-to-care.webp" alt="A family caregiver helping her loved one at home" fill quality={90} sizes="(max-width: 900px) 100vw, 700px" style={{ objectPosition: "50% 30%" }} /></div>
           </Reveal>
           <div>
             <Reveal>

@@ -345,6 +345,7 @@ export const whyChoose: { title: string; text: string; icon: IconName; href: str
   { title: "Personalized care plans for every client", text: "We match the right caregiver to your needs, schedule, and personality.", icon: "doc", href: "/services" },
   { title: "Flexible scheduling — days, evenings, weekends", text: "From a few hours a week to daily care — whatever your family needs.", icon: "calendar", href: "/request-care" },
   { title: "Licensed, bonded, and insured", text: "Compassionate professionals who treat every client like family.", icon: "award", href: "/about" },
+  { title: "Free in-home care consultation", text: "Talk with our team at no cost — we'll help you find the right care plan for your loved one.", icon: "chat", href: "/contact" },
 ];
 
 export const coreValues = [
