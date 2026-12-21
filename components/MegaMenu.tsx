@@ -10,7 +10,7 @@ export default function MegaMenu({ menu, pathname, onNavigate }: { menu: Menu; p
     <div className="mega" role="region" aria-label={menu.heading}>
       <div className="mega__inner">
         <Link href={f.cta.href} className="mega__feature" onClick={onNavigate}>
-          <Image src={f.img} alt="" fill sizes="220px" />
+          <Image src={f.img} alt="" fill quality={90} sizes="320px" />
           <span className="mega__feature-body">
             <span className="mega__eyebrow">{f.eyebrow}</span>
             <strong><Hl text={f.title} /></strong>

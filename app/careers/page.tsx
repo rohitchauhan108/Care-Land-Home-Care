@@ -26,7 +26,7 @@ export default function Careers() {
       <section className="section">
         <div className="wrap cintro">
           <Reveal className="cintro__media">
-            <div className="cintro__img"><Image src={site.img.companion} alt="A Careland caregiver sharing a warm moment with a client" fill sizes="(max-width: 900px) 100vw, 560px" /></div>
+            <div className="cintro__img"><Image src="/images/career.webp" alt="A Careland caregiver sharing a warm moment with a client" fill quality={90} sizes="(max-width: 900px) 100vw, 560px" /></div>
             <div className="cintro__badge">
               <span><Icon name="heart" size={22} /></span>
               <p><strong>Caregivers First</strong>The heart of everything we do</p>

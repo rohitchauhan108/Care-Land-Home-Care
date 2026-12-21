@@ -79,7 +79,7 @@ const whyBase = [
 
 export const services: Service[] = [
   {
-    slug: "personal-care", title: "Personal Care", icon: "care", img: "/images/care-personal.jpg",
+    slug: "personal-care", title: "Personal Care", icon: "care", img: "/services/1.webp",
     tagline: "Dignity-first daily assistance",
     short: "Bathing, grooming, dressing, and hygiene assistance delivered with dignity and respect.",
     bullets: ["Bathing & showering", "Dressing & grooming", "Toileting & incontinence", "Mobility & transfers"],
@@ -108,7 +108,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "homemaking", title: "Homemaking", icon: "home", img: "/images/care-homemaking.jpg",
+    slug: "homemaking", title: "Homemaking", icon: "home", img: "/services/2.webp",
     tagline: "A clean, safe, comfortable home",
     short: "Light housekeeping, laundry, meal preparation, and errands to keep your home running smoothly.",
     bullets: ["Light housekeeping", "Laundry & linens", "Meal preparation", "Grocery shopping & errands"],
@@ -136,7 +136,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "companionship", title: "Companionship", icon: "chat", img: "/images/care-reading.jpg",
+    slug: "companionship", title: "Companionship", icon: "chat", img: "/services/3.webp",
     tagline: "Connection that matters",
     short: "Meaningful social interaction, conversation, and activities to reduce isolation and improve wellbeing.",
     bullets: ["Conversation & activities", "Outings & appointments", "Reading & games", "Emotional support"],
@@ -166,7 +166,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "respite-care", title: "Respite Care", icon: "moon", img: "https://images.pexels.com/photos/7545207/pexels-photo-7545207.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "respite-care", title: "Respite Care", icon: "moon", img: "/services/4.webp",
     tagline: "Relief for family caregivers",
     short: "Temporary relief for family caregivers so they can rest, recharge, and take care of themselves.",
     bullets: ["Scheduled relief coverage", "Overnight stays", "Weekend care", "Emergency coverage"],
@@ -195,7 +195,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "/images/care-senior.jpg",
+    slug: "senior-home-care", title: "Senior Home Care", icon: "senior", img: "/services/5.webp",
     tagline: "Aging in place, your way",
     short: "Comprehensive in-home support tailored to the unique needs of older adults aging in place.",
     bullets: ["Daily living assistance", "Medication reminders", "Fall prevention", "Chronic condition support"],
@@ -224,7 +224,7 @@ export const services: Service[] = [
     closing: { title: "Ready To *Get Started?*", text: "Call us or submit a care request — a Careland coordinator will reach out the same day to discuss your needs." },
   },
   {
-    slug: "vision-loss", title: "Vision Loss Support", icon: "eye", img: "https://images.pexels.com/photos/5231265/pexels-photo-5231265.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    slug: "vision-loss", title: "Vision Loss Support", icon: "eye", img: "/services/6.webp",
     tagline: "Care that goes beyond sight",
     short: "In-home care for visually impaired, blind, and low-vision seniors — reading mail, medication management, safe escort, and daily living support across Southeast Michigan.",
     bullets: ["Reading mail & documents", "Medication organization", "Escort to appointments", "Home safety orientation"],
@@ -527,7 +527,7 @@ export const megaMenus: Record<string, MegaMenu> = {
       eyebrow: "Non-Medical Home Care",
       title: "Care That Fits *Your Life*",
       text: "Every plan is built around your loved one — and matched to a caregiver who truly fits.",
-      img: "/images/care-visit.jpg",
+      img: "/images/about-main.webp",
       cta: { label: "View All Services", href: "/services" },
     },
     heading: "Our Services",
@@ -546,7 +546,7 @@ export const megaMenus: Record<string, MegaMenu> = {
       eyebrow: "Paying For Care",
       title: "Medicaid *Accepted*",
       text: "Not sure what's covered? We'll walk you through your options — at no cost to ask.",
-      img: "/images/care-medicaid.jpg",
+      img: "/images/about-main.webp",
       cta: { label: "Compare Programs", href: "/programs" },
     },
     heading: "Ways To Pay For Care",

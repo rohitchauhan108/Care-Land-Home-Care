@@ -19,10 +19,10 @@ export function AboutIntro({ showButtons = true }: { showButtons?: boolean }) {
         <div className="about2">
           <Reveal className="about2__media">
             <div className="about2__main">
-              <Image src={site.img.aboutCaregiver} alt="A caregiver talking with an older woman" fill sizes="(max-width: 980px) 90vw, 560px" style={{ objectPosition: "55% 45%" }} />
+              <Image src="/home/about.webp" alt="A caregiver talking with an older woman" fill quality={90} sizes="(max-width: 980px) 90vw, 580px" style={{ objectPosition: "55% 45%" }} />
             </div>
             <div className="about2__sub">
-              <Image src={site.img.aboutCare} alt="A caregiver assisting an older man at home" fill sizes="(max-width: 980px) 45vw, 280px" style={{ objectPosition: "50% 45%" }} />
+              <Image src="/home/about2.webp" alt="A caregiver assisting an older man at home" fill quality={90} sizes="(max-width: 980px) 45vw, 300px" style={{ objectPosition: "50% 45%" }} />
             </div>
             <div className="about2__badge">
               <span className="about2__badge-logo"><Image src={site.img.emblem} alt="" width={44} height={41} /></span>
@@ -69,7 +69,7 @@ export function ServiceCard({ s, tall = false }: { s: Service; tall?: boolean })
   return (
     <Link href={`/services/${s.slug}`} className={`scard ${tall ? "scard--tall" : ""} ${s.img ? "" : "scard--noimg"}`}>
       {s.img ? (
-        <Image src={s.img} alt={`${s.title} with Careland Home Care`} fill sizes="(max-width: 700px) 100vw, 420px" />
+        <Image src={s.img} alt={`${s.title} with Careland Home Care`} fill quality={90} unoptimized={tall} sizes={tall ? "(max-width: 700px) 100vw, 1200px" : "(max-width: 700px) 100vw, 640px"} />
       ) : (
         <span className="scard__art" aria-hidden="true"><Icon name={s.icon} size={120} /></span>
       )}
@@ -135,7 +135,7 @@ export function CareMap() {
 
         <Reveal className="strengthen">
           <div className="strengthen__img">
-            <Image src={site.img.reading} alt="A grandmother reading at home while her family visits" fill sizes="(max-width: 900px) 100vw, 560px" />
+            <Image src="/home/cta.webp" alt="A caregiver sharing a warm moment with an older client at home" fill quality={90} sizes="(max-width: 900px) 100vw, 600px" />
           </div>
           <div className="strengthen__body">
             <h3><Hl text="Where Comfort Meets *Compassionate Care*" /></h3>

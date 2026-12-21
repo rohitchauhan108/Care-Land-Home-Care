@@ -317,7 +317,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes glow { 50% { box-shadow: 0 0 0 11px rgba(198,143,42,.1); } }
 .strengthen { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; max-width: 1180px; margin: 0 auto; border-radius: var(--r-xl); overflow: hidden; background: linear-gradient(140deg, #273349, var(--deeper)); }
 .strengthen__img { position: relative; min-height: 380px; }
-.strengthen__img img { object-fit: cover; object-position: 50% 65%; }
+.strengthen__img img { object-fit: cover; object-position: 50% 50%; }
 .strengthen__body { padding: clamp(2rem, 4vw, 3.4rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem; color: rgba(255,255,255,.85); }
 .strengthen__body h3 { color: #fff; font-size: clamp(2rem, 3vw, 2.7rem); }
 .strengthen__body p { font-weight: 700; }
@@ -430,7 +430,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer { position: relative; margin-top: 0; }
 .footer__band { position: relative; height: 380px; }
 .footer__band img { object-fit: cover; object-position: 50% 40%; }
-.footer__band::after { content: ""; position: absolute; inset: 0; background: rgba(14,19,27,.25); }
+.footer__band::after { content: ""; position: absolute; inset: 0; background: rgba(14,19,27,.08); }
 .footer__main { background: linear-gradient(160deg, var(--deep), var(--deeper)); color: rgba(255,255,255,.7); }
 .footer__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: start; }
 .footer__grid > * { min-width: 0; }
@@ -708,7 +708,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__pay { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
 .footer__pay a { padding: .35rem .9rem; border-radius: var(--r-pill); border: 1px solid rgba(232,184,74,.45); color: var(--accent); font-size: .85rem; transition: background .3s, color .3s; }
 .footer__pay a:hover { background: var(--gold); color: var(--navy); }
-.footer__band img { object-position: 50% 30%; }
+.footer__band img { object-position: 50% 12%; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1400px) {

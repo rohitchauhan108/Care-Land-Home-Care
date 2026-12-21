@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__band" aria-hidden="true">
-        <Image src={site.img.dinner} alt="" fill sizes="100vw" />
+        <Image src="/home/last-bg.webp" alt="" fill quality={90} sizes="100vw" />
       </div>
 
       <div className="footer__main">

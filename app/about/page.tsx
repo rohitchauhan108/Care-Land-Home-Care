@@ -22,7 +22,7 @@ export default function About() {
       <section className="section">
         <div className="wrap doc">
           <Reveal className="doc__media">
-            <div className="doc__img"><Image src={site.img.companion} alt="A Careland caregiver sharing coffee and conversation with a client" fill sizes="(max-width: 900px) 100vw, 520px" style={{ objectPosition: "40% 40%" }} /></div>
+            <div className="doc__img"><Image src="/images/about-main.webp" alt="A Careland caregiver sharing a warm moment with a client at home" fill quality={90} sizes="(max-width: 900px) 100vw, 700px" style={{ objectPosition: "50% 30%" }} /></div>
             <div className="doc__badge">
               <Image src={site.img.emblem} alt="" width={56} height={52} />
               <span>Approved Michigan<br />Medicaid Home Help Provider</span>
