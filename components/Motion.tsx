@@ -12,13 +12,14 @@ export function Reveal({
   ...rest
 }: { children: ReactNode; as?: ElementType; className?: string; delay?: number; style?: CSSProperties } & Record<string, unknown>) {
   const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          el.classList.add("is-in");
+          setShown(true);
           io.disconnect();
         }
       },
@@ -28,7 +29,7 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ ...style, transitionDelay: `${delay}ms` }} {...rest}>
+    <Tag ref={ref} className={`reveal ${shown ? "is-in" : ""} ${className}`} style={{ ...style, transitionDelay: `${delay}ms` }} {...rest}>
       {children}
     </Tag>
   );
