@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowBtn, Hl } from "./SectionHead";
 import { Icon } from "./Icon";
 import { site } from "@/lib/site";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const slides = [
   {
@@ -31,21 +32,23 @@ export default function Hero() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  // OS "reduce motion" or the accessibility panel's "Stop animations".
+  const still = useReducedMotion();
 
-  // Respect reduced-motion: keep the still poster instead of playing the clip.
+  // Keep the still poster instead of playing the clip when motion is off.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
+    if (still) { v.pause(); return; }
     v.muted = true;
     v.play().catch(() => {});
-  }, []);
+  }, [still]);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || still) return;
     const t = setInterval(() => setI((n) => (n + 1) % slides.length), 7000);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, still]);
 
   return (
     <section className="hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

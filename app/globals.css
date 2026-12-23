@@ -1101,3 +1101,113 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 @media (max-width: 1100px) { .bgrid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .bgrid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   Accessibility panel (components/AccessibilityWidget.tsx)
+   Settings land on <html> as .a11y-* classes / [data-a11y-text] — see lib/a11y.ts.
+   ============================================================ */
+
+/* ---------- Trigger ---------- */
+.a11y-trigger { position: fixed; left: 1.1rem; bottom: 1.6rem; z-index: 90; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(160deg, #26324a, var(--navy)); color: var(--accent); box-shadow: 0 14px 30px -12px rgba(20,26,38,.6), 0 0 0 2px #fff, 0 0 0 4px rgba(198,143,42,.55); transition: transform .3s var(--ease), background .3s, color .3s; }
+.a11y-trigger:hover { transform: scale(1.06); background: var(--gold); color: var(--navy); }
+.a11y-trigger:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.a11y-trigger.is-active::after { content: ""; position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #3ccf7a; box-shadow: 0 0 0 2px #fff; }
+
+/* ---------- Panel ---------- */
+.a11y-panel { position: fixed; left: 1.1rem; bottom: 5.9rem; z-index: 95; display: flex; flex-direction: column; width: min(24.5rem, calc(100vw - 2.2rem)); max-height: calc(100dvh - 7.5rem); border-radius: 22px; background: #fff; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.45; box-shadow: 0 34px 70px -24px rgba(14,19,27,.55), 0 0 0 1px rgba(20,26,38,.08); overflow: hidden; transform-origin: bottom left; opacity: 0; visibility: hidden; transform: translateY(14px) scale(.97); transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s .4s; }
+.a11y-panel.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s; }
+.a11y-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 1.1rem 1.05rem 1.4rem; background: var(--navy); color: #fff; }
+.a11y-panel__head h2 { font-size: 1.35rem; color: #fff; outline: none; }
+.a11y-panel__x { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; transition: background .3s, color .3s; }
+.a11y-panel__x:hover { background: var(--gold); color: var(--navy); }
+.a11y-panel__body { flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: .6rem 1.2rem 1rem; }
+.a11y-group { padding: .9rem 0; border-bottom: 1px solid #ece8e0; }
+.a11y-group:last-child { border-bottom: 0; }
+.a11y-group h3 { margin-bottom: .65rem; font-family: var(--font-body); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b564e; }
+.a11y-panel button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.a11y-stepper { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: .6rem; }
+.a11y-stepper button { display: grid; place-items: center; height: 48px; border-radius: 14px; background: var(--cream); color: var(--navy); transition: background .25s, color .25s; }
+.a11y-stepper button:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.a11y-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.a11y-stepper output { text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+
+.a11y-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: .3rem; border-radius: 14px; background: var(--cream); }
+.a11y-seg button { min-height: 42px; border-radius: 10px; font-size: .95rem; font-weight: 700; color: #4a463f; transition: background .25s, color .25s; }
+.a11y-seg button:hover { color: var(--navy); background: rgba(255,255,255,.7); }
+.a11y-seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+.a11y-speak { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .85rem 1rem; border-radius: 14px; border: 2px solid var(--cream); background: var(--cream-2); text-align: left; transition: border-color .25s, background .25s; }
+.a11y-speak:hover { border-color: var(--gold); }
+.a11y-speak > svg { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: var(--navy); color: var(--accent); }
+.a11y-speak strong { display: block; font-size: 1rem; color: var(--ink); }
+.a11y-speak small { display: block; font-size: .82rem; color: #5b564e; }
+.a11y-speak.is-on { border-color: var(--gold); background: #fff8e8; }
+.a11y-speak.is-on > svg { background: #b3261e; color: #fff; }
+
+.a11y-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+.a11y-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; width: 100%; min-height: 92px; padding: .75rem .4rem; border-radius: 14px; border: 2px solid transparent; background: var(--cream); color: var(--navy); font-size: .84rem; font-weight: 700; line-height: 1.2; text-align: center; transition: background .25s, border-color .25s, color .25s; }
+.a11y-tile:hover { border-color: rgba(198,143,42,.6); }
+.a11y-tile[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.a11y-tile[aria-pressed="true"] svg { color: var(--accent); }
+.a11y-tile[aria-pressed="true"]::after { content: ""; position: absolute; top: 7px; right: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2333' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / 10px no-repeat; }
+
+.a11y-panel__foot { display: grid; gap: .55rem; padding: .9rem 1.2rem 1.1rem; border-top: 1px solid #ece8e0; background: var(--cream-2); }
+.a11y-reset { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 700; transition: background .25s, color .25s; }
+.a11y-reset:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.a11y-reset:disabled { opacity: .45; cursor: not-allowed; }
+.a11y-panel__foot p { text-align: center; font-size: .8rem; color: #5b564e; }
+
+.a11y-ruler { position: fixed; top: -7px; left: 0; right: 0; z-index: 2147483000; height: 14px; background: rgba(255,212,0,.3); border-block: 2px solid var(--navy); pointer-events: none; }
+
+@media (max-width: 640px) {
+  .a11y-trigger { left: .7rem; bottom: 1rem; width: 52px; height: 52px; }
+  .a11y-panel { left: .7rem; right: .7rem; bottom: 4.7rem; width: auto; max-height: calc(100dvh - 6rem); }
+  .a11y-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media print { .a11y-trigger, .a11y-panel, .a11y-ruler { display: none !important; } }
+
+/* ---------- Effects the visitor can switch on ---------- */
+
+/* Text size — the site is rem-based, so scaling the root scales the page */
+html[data-a11y-text="-1"] { font-size: 90%; }
+html[data-a11y-text="1"] { font-size: 115%; }
+html[data-a11y-text="2"] { font-size: 130%; }
+html[data-a11y-text="3"] { font-size: 150%; }
+
+/* Colour filters, combined on the root (a root filter doesn't break position: fixed) */
+html.a11y-gray { --a11y-f-gray: grayscale(1); }
+html.a11y-contrast-high { --a11y-f-contrast: contrast(1.2); }
+html.a11y-contrast-dark { --a11y-f-contrast: invert(1) hue-rotate(180deg); }
+html.a11y-gray, html.a11y-contrast-high, html.a11y-contrast-dark { filter: var(--a11y-f-contrast, ) var(--a11y-f-gray, ); }
+
+/* High contrast: darker text and links */
+html.a11y-contrast-high { --text: #1b1b1b; --muted: #2e2b27; --gold-ink: #5a400e; --gold-600: #6f4f12; --line: rgba(0,0,0,.6); }
+html.a11y-contrast-high body { color: #111; }
+
+/* Dark: the page is inverted, so flip photos, video and the panel back */
+html.a11y-contrast-dark :is(img, video, .a11y-trigger, .a11y-panel, .a11y-ruler) { filter: invert(1) hue-rotate(180deg); }
+
+/* Highlight links: yellow + black ring reads on light and dark sections */
+html.a11y-links a:not(.a11y-panel *) { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: .18em !important; outline: 3px solid #ffd400 !important; outline-offset: 0 !important; box-shadow: 0 0 0 5px #111 !important; }
+
+/* Readable font */
+html.a11y-font body, html.a11y-font body *:not(svg, svg *) { font-family: Verdana, Tahoma, "Segoe UI", Arial, sans-serif !important; }
+
+/* Text spacing (WCAG 1.4.12 values) */
+html.a11y-spacing body :is(p, li, a, span, h1, h2, h3, h4, label, button, input, textarea, select, td, th, blockquote, figcaption, strong, em, small, time):not(.a11y-panel, .a11y-panel *) { line-height: 1.8 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+
+/* Big cursor */
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L16 20l-3 1.4-3.4-7.6L4 18z' fill='%23111' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 8 4, auto !important; }
+html.a11y-cursor :is(a, button, [role="button"], label, select, summary) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-6.5 1.5L16 20l-3 1.4-3.4-7.6L4 18z' fill='%23c68f2a' stroke='%23111' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 8 4, pointer !important; }
+
+/* Stop animations — jump every animation to its end state (same as reduced-motion) */
+html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+html.a11y-still { scroll-behavior: auto; }
+html.a11y-still .reveal { opacity: 1; transform: none; }
+
+/* Hide images (keep the logo) */
+html.a11y-noimg :is(img, video, picture):not(.logo img) { visibility: hidden !important; }
+
+/* Strong focus outline */
+html.a11y-focus :focus-visible { outline: 3px solid #ffd400 !important; outline-offset: 2px !important; box-shadow: 0 0 0 7px #111 !important; }

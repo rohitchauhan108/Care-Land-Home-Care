@@ -6,6 +6,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import Preloader from "@/components/Preloader";
+import AccessibilityWidget from "@/components/AccessibilityWidget";
+import { A11Y_INLINE_SCRIPT } from "@/lib/a11y";
 import { site } from "@/lib/site";
 
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
@@ -55,8 +57,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-US" className={`${marcellus.variable} ${lato.variable}`}>
+    <html lang="en-US" className={`${marcellus.variable} ${lato.variable}`} suppressHydrationWarning>
       <body>
+        {/* Apply saved accessibility settings before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: A11Y_INLINE_SCRIPT }} />
         <Preloader />
         <noscript><style>{".loader{display:none!important}"}</style></noscript>
         <a href="#main" className="skip">Skip to content</a>
@@ -64,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <FloatingActions />
+        <AccessibilityWidget />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
