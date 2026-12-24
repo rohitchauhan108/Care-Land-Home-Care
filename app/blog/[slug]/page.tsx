@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: p.date,
       authors: [p.author],
       tags: p.tags,
-      images: [{ url: p.image, width: 1200, height: 630, alt: p.title }],
+      images: [{ url: p.image, width: p.imageSize?.[0] ?? 1200, height: p.imageSize?.[1] ?? 630, alt: p.title }],
     },
     twitter: { card: "summary_large_image", title: p.seoTitle, description: p.description, images: [p.image] },
   };
@@ -42,6 +42,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!p) notFound();
 
   const url = `${site.url}/blog/${p.slug}`;
+  const [imgW, imgH] = p.imageSize ?? [1200, 630];
   const enc = encodeURIComponent;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,6 +56,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     mainEntityOfPage: url,
     keywords: p.tags.join(", "),
   };
+  const faqLd = p.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }
+    : null;
 
   return (
     <>
@@ -69,7 +77,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span><Icon name="user" size={14} />By {p.author}</span>
             </div>
             <figure className="post__hero">
-              <Image src={p.image} alt={p.title} width={1200} height={630} priority quality={90} sizes="(max-width: 980px) 100vw, 760px" />
+              <Image src={p.image} alt={p.title} width={imgW} height={imgH} priority quality={90} sizes="(max-width: 980px) 100vw, 760px" />
             </figure>
 
             <div className="post__body" dangerouslySetInnerHTML={{ __html: p.html }} />
@@ -99,6 +107,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <CtaBand title="Careland Home Care Is *Here To Help*" text="We accept Medicaid, MI Choice Waiver, and private pay — so more families can access the care they deserve." />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
     </>
   );
 }
