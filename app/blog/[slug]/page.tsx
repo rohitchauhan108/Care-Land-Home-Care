@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: p.date,
       authors: [p.author],
       tags: p.tags,
-      images: [{ url: p.image, width: p.imageSize?.[0] ?? 1200, height: p.imageSize?.[1] ?? 630, alt: p.title }],
+      images: [{ url: p.image, width: p.imageSize?.[0] ?? 1200, height: p.imageSize?.[1] ?? 630, alt: p.imageAlt ?? p.title }],
     },
     twitter: { card: "summary_large_image", title: p.seoTitle, description: p.description, images: [p.image] },
   };
@@ -77,7 +77,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span><Icon name="user" size={14} />By {p.author}</span>
             </div>
             <figure className="post__hero">
-              <Image src={p.image} alt={p.title} width={imgW} height={imgH} priority quality={90} sizes="(max-width: 980px) 100vw, 760px" />
+              <Image src={p.image} alt={p.imageAlt ?? p.title} width={imgW} height={imgH} priority quality={90} sizes="(max-width: 980px) 100vw, 760px" />
             </figure>
 
             <div className="post__body" dangerouslySetInnerHTML={{ __html: p.html }} />
