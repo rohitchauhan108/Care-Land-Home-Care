@@ -299,6 +299,35 @@ export const programs: Program[] = [
     closing: { title: "Questions About *Medicaid Home Help?*", text: "Call us — we'll walk you through the process and help you understand your options at no cost." },
   },
   {
+    slug: "mi-coordinated-health", title: "MI Coordinated Health", short: "MI Coordinated Health", icon: "heart", img: "/services/5.webp",
+    kicker: "For people with both Medicare and Medicaid",
+    summary: "Careland is contracted with participating MI Coordinated Health plans to provide non-medical in-home care to eligible members based on their approved care needs.",
+    intro: "Careland Home Care is contracted with participating MI Coordinated Health plans to provide non-medical in-home care services to eligible members based on their approved care needs.",
+    whatIsTitle: "What Is *MI Coordinated Health?*",
+    whatIs: [
+      "MI Coordinated Health (MICH) is a Michigan program that launched in January 2026, replacing the MI Health Link program. It is designed for individuals who qualify for both Medicare and Medicaid (known as dual-eligible beneficiaries).",
+      "The program operates through Highly Integrated Dual Eligible Special Needs Plans (HIDE SNPs), which coordinate Medicare and Medicaid benefits, including medical care, behavioral health services, and long-term services and supports (LTSS).",
+      "Through the Medicaid portion of the program, eligible members can receive in-home personal care and assistance with activities of daily living, such as bathing, dressing, meal preparation, housekeeping, and other supportive services.",
+    ],
+    listA: { title: "Who May Qualify?", items: [
+      "People enrolled in both Medicare and full Medicaid",
+      "Adults age 21 or older",
+      "Residents of a county where MICH plans are available",
+      "In-home care is based on each member's approved care needs",
+    ] },
+    listB: { title: "What In-Home Care Can Include", items: [
+      "Bathing", "Dressing", "Meal preparation", "Housekeeping",
+      "Help with other activities of daily living", "Other approved supportive services",
+    ] },
+    steps: [
+      { title: "Confirm your coverage", text: "MI Coordinated Health is for people who have both Medicare and Medicaid. If you're not sure what your loved one has, call us — we can help you understand the options." },
+      { title: "Talk to your care coordinator", text: "Each member's plan has a care coordinator who completes a personal care assessment and arranges the services the member needs." },
+      { title: "Ask for Careland", text: "Careland is contracted with participating MICH plans. Ask your care coordinator about choosing Careland, or call us to check your plan." },
+      { title: "Care begins", text: "We match your loved one with a trained caregiver and provide in-home care based on their approved care needs." },
+    ],
+    closing: { title: "Questions About *MI Coordinated Health?*", text: "Call us — we'll walk you through the process and help you understand your options at no cost." },
+  },
+  {
     slug: "private-pay", title: "Private Pay", short: "Private Pay", icon: "calendar", img: "https://images.pexels.com/photos/3823488/pexels-photo-3823488.jpeg?auto=compress&cs=tinysrgb&w=1600",
     kicker: "Flexible care on your schedule, your terms",
     summary: "Private pay gives families the most flexibility in scheduling, services, and hours — with no authorization process or waiting period.",
@@ -361,7 +390,7 @@ export const paths = {
     label: "My Loved One Needs Care",
     center: "Need Care",
     title: "My Loved One Needs Home Care",
-    text: "Careland provides dependable in-home support including personal care, homemaking, companionship, and respite care throughout Southeast Michigan. Medicaid Home Help and Private Pay accepted.",
+    text: "Careland provides dependable in-home support including personal care, homemaking, companionship, and respite care throughout Southeast Michigan. Medicaid Home Help, MI Coordinated Health, and Private Pay accepted.",
     cta: { label: "Request Care", href: "/request-care" },
     items: [
       { title: "We Review Your Request", text: "A care coordinator reviews your submission and prepares to reach out.", icon: "doc" as IconName },
@@ -554,6 +583,7 @@ export const megaMenus: Record<string, MegaMenu> = {
     cols: 2,
     items: [
       { label: "Medicaid Home Help", href: "/programs/medicaid-home-help", icon: "shield", text: "Personal care and homemaking for eligible Michigan residents.", tag: "Little or no cost" },
+      { label: "MI Coordinated Health", href: "/programs/mi-coordinated-health", icon: "heart", text: "In-home care for members of participating MICH plans.", tag: "Medicare + Medicaid" },
       { label: "Private Pay", href: "/programs/private-pay", icon: "calendar", text: "Start right away, on your schedule — no approvals needed.", tag: "Start anytime" },
       { label: "Get Paid To Care", href: "/get-paid-to-care", icon: "hand", text: "Already caring for family? You may be paid through Home Help.", tag: "For family caregivers" },
     ],
