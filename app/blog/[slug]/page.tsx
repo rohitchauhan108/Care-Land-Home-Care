@@ -78,6 +78,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
             <figure className="post__hero">
               <Image src={p.image} alt={p.imageAlt ?? p.title} width={imgW} height={imgH} priority quality={90} sizes="(max-width: 980px) 100vw, 760px" />
+              {p.imageCaption && <figcaption>{p.imageCaption}</figcaption>}
             </figure>
 
             <div className="post__body" dangerouslySetInnerHTML={{ __html: p.html }} />
